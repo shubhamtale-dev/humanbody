@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .glassmorphism {
+    background: rgba(10, 15, 30, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(20, 184, 166, 0.2);
+  }
+  .glassmorphism-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+  }
+  .neon-border-teal {
+    box-shadow: 0 0 15px rgba(20, 184, 166, 0.25), inset 0 0 10px rgba(20, 184, 166, 0.08);
+    border-color: rgba(20, 184, 166, 0.45);
+  }
+  .neon-border-blue {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.25), inset 0 0 10px rgba(59, 130, 246, 0.08);
+    border-color: rgba(59, 130, 246, 0.45);
+  }
+  .neon-border-purple {
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.25), inset 0 0 10px rgba(168, 85, 247, 0.08);
+    border-color: rgba(168, 85, 247, 0.45);
+  }
+  .neon-text-teal {
+    text-shadow: 0 0 8px rgba(20, 184, 166, 0.6);
+  }
+  .neon-text-blue {
+    text-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+  }
+  .neon-text-purple {
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+  }
+}
+
+/* Custom background animation and styling */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(180deg); }
+  100% { transform: translateY(0px) rotate(360deg); }
+}
+
+.animate-float {
+  animation: float 20s infinite ease-in-out;
+}
+
+/* Hide scrollbar for clean dashboard feel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Cyber grid overlay */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(20, 184, 166, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 184, 166, 0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.cyber-grid-light {
+  background-image: 
+    linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Custom glow animations for buttons and key active states */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.5;
+    box-shadow: 0 0 10px rgba(20, 184, 166, 0.2);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.5);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Custom styling for standard UI fonts */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+  background-color: #030712; /* fallback dark */
+}
